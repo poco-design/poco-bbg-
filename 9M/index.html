@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poco ❤️ Bbygurl</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:linear-gradient(135deg,#f5e9ff,#ffe4f2);
+transition:0.5s;
+overflow-x:hidden;
+text-align:center;
+color:#6b21a8;
+}
+
+.dark{
+background:linear-gradient(135deg,#1e1b4b,#3b0764);
+color:#f5d0fe;
+
+}
+
+/* Animated Logo */
+.logo{
+font-size:28px;
+margin-top:15px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #c084fc;}
+to{text-shadow:0 0 25px #e879f9;}
+}
+
+.page{
+display:none;
+padding:40px 20px;
+min-height:100vh;
+}
+
+.active{
+display:block;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+button{
+background:#c4b5fd;
+border:none;
+padding:14px 28px;
+font-size:18px;
+border-radius:40px;
+cursor:pointer;
+transition:0.3s;
+margin:15px;
+}
+
+button:hover{
+background:#a78bfa;
+transform:scale(1.1);
+box-shadow:0 0 25px #a78bfa;
+}
+
+.photo{
+width:250px;
+border-radius:20px;
+margin:10px;
+}
+
+.reason{
+display:none;
+margin:10px;
+}
+
+#countdown{
+position:fixed;
+top:10px;
+right:15px;
+font-size:14px;
+}
+
+.toggle{
+position:fixed;
+top:10px;
+left:15px;
+}
+
+.floating{
+position:fixed;
+top:-50px;
+pointer-events:none;
+animation-name:fall;
+animation-timing-function:linear;
+animation-fill-mode:forwards;
+opacity:0.9;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(0px) translateX(0px) rotate(0deg);
+opacity:1;
+}
+25%{
+transform:translateY(25vh) translateX(-30px) rotate(90deg);
+}
+50%{
+transform:translateY(50vh) translateX(30px) rotate(180deg);
+}
+75%{
+transform:translateY(75vh) translateX(-20px) rotate(270deg);
+}
+100%{
+transform:translateY(110vh) translateX(40px) rotate(360deg);
+opacity:0;
+}
+}
+.photo-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.photo {
+    width: 300px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+    border: 4px solid #e6c6ff;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+}
+
+.float-heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatAround 6s ease-in-out infinite;
+}
+
+.float-heart:nth-child(1) { top: -20px; left: 15%; }
+.float-heart:nth-child(2) { top: 50px; left: 5%; }
+.float-heart:nth-child(4) { top: 20px; right: 10%; }
+.float-heart:nth-child(5) { bottom: -20px; right: 20%; }
+
+@keyframes floatAround {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+/* Soft Divider Line */
+.ending-line {
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #d6b3ff, transparent);
+    margin: 50px auto;
+    border-radius: 5px;
+}
+
+/* Final Message Box */
+.final-message {
+    margin-top: 30px;
+    padding: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.final-message h2 {
+    color: #8a4fff;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #5a2e8a;
+}
+
+.signature {
+    color: #b14cff;
+    font-weight: bold;
+}
+
+/* Final Ending Line */
+.the-end {
+    margin-top: 60px;
+    font-size: 18px;
+    color: #9b6bdc;
+    animation: fadeIn 4s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+}
+.kiss-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 16px;
+    background-color: #cba6f7;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: white;
+}
+
+.kiss-btn:hover {
+    background-color: #b07df5;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #e6c6ff;
+}
+
+.kiss-message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #8a4fff;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px);
+        opacity: 0;
+    }
+}
+@media (max-width: 768px) {
+    .photo {
+        width: 90%;
+    }
+
+    .photo-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .final-message {
+        width: 90%;
+    }
+}
+.promise-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background-color: #c8a2c8;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.promise-btn:hover {
+    background-color: #b48ec5;
+    transform: scale(1.05);
+}
+.lavender-btn {
+    background-color: #c8a2c8;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lavender-btn:hover {
+    background-color: #b57edc;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<h1 class="logo">Poco ❤️ Bbygurl</h1>
+
+<div id="countdown"></div>
+<button class="toggle" onclick="toggleMode()">🌙</button>
+
+<!-- MUSIC (Add your own MP3 file in same folder named tumsehi.mp3) -->
+<audio id="bgMusic" loop>
+  <source src="tumsehi.mp3" type="audio/mpeg">
+</audio>
+<audio id="loveVoice" src="voice.mpeg"></audio>
+<!-- LOADING -->
+<div class="page active" id="loading">
+<h1>Preparing something special for Malkin 💜</h1>
+<p>Please wait Cutuuu...</p>
+</div>
+
+<!-- PASSWORD -->
+<div class="page" id="page0">
+<h1>🔐 Private Property of Bbygurl</h1>
+<p>Who owns Poco? 😌</p>
+<input type="text" id="password">
+<br>
+<button onclick="checkPassword()">Unlock 💜</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>💖 A Message For My Malkin 💖</h1>
+<p id="typeText"></p>
+<button onclick="nextPage(2)">Continue 🎀</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>🌸 9 Months and 9 Reasons 🌸</h1>
+<button onclick="showReasons()">Reveal 💜</button>
+
+<div class="reason">1. Your smile heals everything💗🎀.</div>
+<div class="reason">2. The way you say “Pocoooo” ufff🎀😭</div>
+<div class="reason">3. Your those billi billi ankheinnnn😭💋</div>
+<div class="reason">4. Your cute guchaaa😋💋</div>
+<div class="reason">5. Calling me joru ka gulaam😋</div>
+<div class="reason">6. Your cutuuu voice😋💋</div>
+<div class="reason">7. The way you care😭💋</div>
+<div class="reason">8. Every memory with you💋</div>
+<div class="reason">9. You. Just you. Always you 🎀😭💋</div>
+
+<button onclick="nextPage(3)">Next 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>📸 Our Memories 📸</h1>
+<div class="photo-wrapper">
+    <span class="float-heart">💜</span>
+    <span class="float-heart">🌸</span>
+
+    <img src="yourphoto1.jpeg" class="photo">
+    <img src="yourphoto2.jpeg" class="photo">
+
+    <span class="float-heart">✨</span>
+    <span class="float-heart">💕</span>
+</div>
+<br>
+<button onclick="nextPage(4)">Next 😋</button>
+</div>
+
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1 id="mainTitle">💋 To My Bbygurl 💋</h1>
+  <p id="teddyText">Click teddy 9 times 🧸</p>
+  <h1 id="teddyEmoji" onclick="teddyClick()">🧸</h1>
+<p id="secret"></p>
+</div>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loading").classList.remove("active");
+document.getElementById("page0").classList.add("active");
+},2500);
+
+function nextPage(num){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+num).classList.add('active');
+}
+
+function checkPassword(){
+let val=document.getElementById("password").value.toLowerCase();
+if(val.includes("bbygurl")){
+nextPage(1);
+typeWriter();
+document.getElementById("bgMusic").play();
+}else{
+alert("Wrong answer 😏 Try again Cutuuu");
+}
+}
+
+
+let text="These 9 months with you have been my happiest chapter. You are my safe place, my peace, my forever. 💜";
+let i=0;
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+function showReasons(){
+let r=document.querySelectorAll('.reason');
+r.forEach((e,i)=>{
+setTimeout(()=>{e.style.display="block";},i*500);
+});
+}
+
+let count=0;
+
+function teddyClick(){
+count++;
+
+if(count==9){
+document.getElementById("secret").innerHTML=
+`
+<p>
+Thank you so much for coming into my life like the softest blessing I never knew I needed💋😭 Sometimes I sit and think what if I never texted you that day… and then I just smile and thank God that I did ✨💗 Thank you for loving me the way you do, for supporting me when I feel low, for teaching me things patiently, for guiding me, correcting me, and helping me grow into a better person 🌸 Thank you for forgiving me even when I make you angry, and still choosing me again and again. That means more to me than you’ll ever know 🥹🤌🏼The way you care about me, the way you talk to me, the way you love me… it makes me feel like the luckiest boy alive. You are my safe place, my peace, my comfort, my happiness, my everything🎀😭 These 9 months with you have been the most beautiful chapter of my life, and if I had to choose again, I would still choose you every single time, in every lifetime my shonaaa I love you more than words, more than emojis, more than this website can ever explain💋😭🎀  Forever your joru ka gulaam, your poco babyyy 💗💋
+</p>
+<button onclick="showPromisePage()" class="promise-btn">
+Ending With A Promise 💍
+</button>
+`
+burstEffect();
+}
+}
+
+function showPromisePage() {
+    document.getElementById("mainTitle").style.display = "none";
+    document.getElementById("teddyText").style.display = "none";
+    document.getElementById("teddyEmoji").style.display = "none";
+    document.getElementById("secret").innerHTML = `
+
+        <div id="promisePage">
+
+            <h2>Forever With You 💍</h2>
+
+            <p>
+                No matter what life brings, I promise to stand beside you,
+                to grow with you, to learn with you, and to choose you 
+                again and again, every single day my shonaaa babyyy😋💋
+                You are my today, my tomorrow, and my forever my jaanu 💋💞
+            </p>
+            <h3>— Yours Always, <span class="signature">Poco 💜</span></h3>
+            <p class="the-end">To 9 months… and to forever </p>
+            <h2>🎧 A Special Voice For You</h2>
+            <audio id="loveVoice" src="voice.mp3"></audio>
+            <button class="lavender-btn" onclick="playVoice()">
+            Click to hear Poco’s heart♾️💞
+            </button>
+
+<br><br>
+
+            <button class="kiss-btn" onclick="sealKiss()">
+                Click to Seal With a Kiss 💋
+            </button>
+
+            <div id="kissMessage" class="kiss-message">
+                Sealed with love forever ♾️💖
+            </div>
+
+        </div>
+    `;
+}
+
+function burstEffect(){
+for(let i=0;i<40;i++){
+setTimeout(()=>{
+createPetal();
+},i*50);
+}
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+const anniversary=new Date("May 31, 2026 00:00:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let dist=anniversary-now;
+let days=Math.floor(dist/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=
+"⏳ 1 Year Countdown: "+days+" days 💜";
+},1000);
+
+/* Falling Flower Petals */
+let petalInterval = setInterval(createPetal, 350);
+
+function createPetal(){
+let petal=document.createElement("div");
+petal.className="floating";
+
+let petals=["🌸","🤍"];
+petal.innerHTML=petals[Math.floor(Math.random()*petals.length)];
+
+petal.style.left=Math.random()*100+"vw";
+petal.style.fontSize=(Math.random()*15+18)+"px";
+petal.style.animationDuration=(Math.random()*4+6)+"s";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+petal.remove();
+},10000);
+}
+</script>
+<script>
+function playVoice() {
+    var voice = document.getElementById("loveVoice");
+    var bgMusic = document.getElementById("bgMusic");
+
+    if (bgMusic) {
+        bgMusic.pause();   // stop tum se hi
+    }
+
+    if (voice) {
+        voice.play();
+
+        voice.onended = function() {
+            if (bgMusic) {
+                bgMusic.play();   // resume music after voice ends
+            }
+        };
+    }
+}
+
+function sealKiss() {
+
+    document.getElementById("kissMessage").style.opacity = "1";
+
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = "20px";
+        heart.style.animation = "heartFloat 3s linear forwards";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+}
+</script>
+</script>
+</body>
+</html>
